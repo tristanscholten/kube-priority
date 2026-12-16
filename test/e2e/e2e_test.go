@@ -3,6 +3,7 @@ package e2e
 import (
 	"os"
 	"os/exec"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -102,13 +103,17 @@ func dumpDebug(t *testing.T) {
 	}
 }
 
+// releaseImage matches the published image reference rendered by kustomize,
+// whatever tag the release automation has pinned it to.
+var releaseImage = regexp.MustCompile(`ghcr\.io/tristanscholten/kube-priority:[^\s"]+`)
+
 func applyKustomizeWithImage(t *testing.T, img string) {
 	t.Helper()
 	out, err := exec.Command("kubectl", "kustomize", "../../config/default").CombinedOutput()
 	if err != nil {
 		t.Fatalf("kubectl kustomize: %v\n%s", err, out)
 	}
-	manifest := strings.ReplaceAll(string(out), "ghcr.io/tristanscholten/kube-priority:latest", img)
+	manifest := releaseImage.ReplaceAllLiteralString(string(out), img)
 	cmd := exec.Command("kubectl", "apply", "-f", "-")
 	cmd.Stdin = strings.NewReader(manifest)
 	applyOut, err := cmd.CombinedOutput()
