@@ -4,4 +4,4 @@ resources:
   - all.yaml
 images:
   - name: ghcr.io/tristanscholten/kube-priority
-    newTag: v0.1.0 # x-release-please-version
+    newTag: v1.0.0 # x-release-please-version

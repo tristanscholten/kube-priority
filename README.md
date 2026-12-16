@@ -43,7 +43,7 @@ Install a released version with plain manifests:
 
 <!-- x-release-please-start-version -->
 ```bash
-kubectl apply -f https://github.com/tristanscholten/kube-priority/releases/download/v0.1.0/install.yaml
+kubectl apply -f https://github.com/tristanscholten/kube-priority/releases/download/v1.0.0/install.yaml
 kubectl -n kube-priority-system rollout status deploy/kube-priority
 ```
 <!-- x-release-please-end -->
@@ -53,7 +53,7 @@ Or with Helm, from the OCI registry:
 <!-- x-release-please-start-version -->
 ```bash
 helm install kube-priority oci://ghcr.io/tristanscholten/charts/kube-priority \
-  --version 0.1.0 \
+  --version 1.0.0 \
   --namespace kube-priority-system \
   --create-namespace
 ```

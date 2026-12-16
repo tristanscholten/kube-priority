@@ -17,11 +17,11 @@ Release images are signed keylessly with [cosign](https://github.com/sigstore/co
 
 <!-- x-release-please-start-version -->
 ```bash
-cosign verify ghcr.io/tristanscholten/kube-priority:v0.1.0 \
+cosign verify ghcr.io/tristanscholten/kube-priority:v1.0.0 \
   --certificate-identity-regexp '^https://github.com/tristanscholten/kube-priority/\.github/workflows/release\.yml@' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
-gh attestation verify oci://ghcr.io/tristanscholten/kube-priority:v0.1.0 \
+gh attestation verify oci://ghcr.io/tristanscholten/kube-priority:v1.0.0 \
   --repo tristanscholten/kube-priority
 ```
 <!-- x-release-please-end -->
