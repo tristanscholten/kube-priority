@@ -8,7 +8,9 @@
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-1.34+-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io)
 [![controller-runtime](https://img.shields.io/badge/controller--runtime-v0.24-blue)](https://github.com/kubernetes-sigs/controller-runtime)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
-[![CI](https://github.com/tristanscholten/kube-priority/actions/workflows/test.yml/badge.svg)](https://github.com/tristanscholten/kube-priority/actions)
+[![CI](https://github.com/tristanscholten/kube-priority/actions/workflows/ci.yml/badge.svg)](https://github.com/tristanscholten/kube-priority/actions/workflows/ci.yml)
+[![E2E](https://github.com/tristanscholten/kube-priority/actions/workflows/e2e.yml/badge.svg)](https://github.com/tristanscholten/kube-priority/actions/workflows/e2e.yml)
+[![Release](https://img.shields.io/github/v/release/tristanscholten/kube-priority?sort=semver)](https://github.com/tristanscholten/kube-priority/releases/latest)
 
 </div>
 
@@ -35,19 +37,37 @@ kube-priority will:
 
 ## Quick start
 
+Requires [cert-manager](https://cert-manager.io) for the webhook serving certificate.
+
+Install a released version with plain manifests:
+
+<!-- x-release-please-start-version -->
 ```bash
-kubectl apply -k config/default
+kubectl apply -f https://github.com/tristanscholten/kube-priority/releases/download/v0.1.0/install.yaml
 kubectl -n kube-priority-system rollout status deploy/kube-priority
-kubectl apply -f config/samples/supported-resources.yaml
 ```
+<!-- x-release-please-end -->
 
-Or with Helm:
+Or with Helm, from the OCI registry:
 
+<!-- x-release-please-start-version -->
 ```bash
-helm install kube-priority ./charts/kube-priority \
+helm install kube-priority oci://ghcr.io/tristanscholten/charts/kube-priority \
+  --version 0.1.0 \
   --namespace kube-priority-system \
   --create-namespace
 ```
+<!-- x-release-please-end -->
+
+Then try the samples:
+
+```bash
+kubectl apply -f config/samples/supported-resources.yaml
+```
+
+From a checkout of this repository, `kubectl apply -k config/default` or `helm install kube-priority ./charts/kube-priority -n kube-priority-system --create-namespace` install the version pinned in the tree.
+
+Releases, changelog and signed images: see [Releases](https://github.com/tristanscholten/kube-priority/releases) and [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -208,6 +228,7 @@ The webhook does not write PriorityClasses in the admission path. Workload templ
 --leader-elect=true
 --metrics-bind-address=:8080
 --health-probe-bind-address=:8081
+--version   # print version and exit
 ```
 
 `--maximum-priority-exclusive` can be lowered, but not raised above the hard safety boundary `1000000000`.
@@ -240,20 +261,24 @@ The webhook does not write PriorityClasses in the admission path. Workload templ
 - [Operations](docs/operations.md)
 - [Upgrade and rollback](docs/upgrade-rollback.md)
 - [ADR 0001: webhook plus controller](docs/adr/0001-webhook-plus-controller.md)
+- [Releasing](RELEASING.md)
+- [Security policy](SECURITY.md)
 
 ---
 
 ## Development
 
 ```bash
-make fmt
-make vet
-make test
+make help        # list all targets
+make verify      # fmt, vet, tidy, unit tests, golangci-lint, version sync check
+make helm-lint
 make docker-build
 ```
 
-Kind e2e is wired in CI and can be run locally when `kind` is installed:
+Kind e2e is wired in CI and can be run locally against a kind cluster:
 
 ```bash
 make test-e2e
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the PR and commit conventions and [RELEASING.md](RELEASING.md) for how versions and tags are produced.

@@ -1,0 +1,50 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the resource you applied and the result (rejection message, missing priorityClassName, Events, ...).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: kube-priority version
+      description: Output of `kubectl -n kube-priority-system logs deploy/kube-priority | grep "starting kube-priority"` or the image tag.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: k8s-version
+    attributes:
+      label: Kubernetes version and distribution
+      placeholder: v1.34.2, kind / EKS / GKE / k3s ...
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options:
+        - Helm chart
+        - kustomize / install.yaml
+        - Other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: text
