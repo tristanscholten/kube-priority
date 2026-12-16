@@ -3,8 +3,10 @@ package main
 import (
 	"crypto/tls"
 	"flag"
+	"fmt"
 	"net/http"
 	"os"
+	goruntime "runtime"
 	"time"
 
 	appsv1 "k8s.io/api/apps/v1"
@@ -28,6 +30,12 @@ import (
 )
 
 var scheme = runtime.NewScheme()
+
+// Build metadata, injected at build time via -ldflags "-X main.version=... -X main.commit=...".
+var (
+	version = "dev"
+	commit  = "unknown"
+)
 
 func init() {
 	_ = clientgoscheme.AddToScheme(scheme)
@@ -54,12 +62,19 @@ func main() {
 	flag.StringVar(&metricsAddr, "metrics-bind-address", ":8080", "Metrics bind address.")
 	flag.StringVar(&probeAddr, "health-probe-bind-address", ":8081", "Health probe bind address.")
 	flag.BoolVar(&leaderElect, "leader-elect", true, "Enable leader election for controller manager.")
+	showVersion := flag.Bool("version", false, "Print version information and exit.")
 	zapOpts := zap.Options{Development: false}
 	zapOpts.BindFlags(flag.CommandLine)
 	flag.Parse()
 
+	if *showVersion {
+		fmt.Printf("kube-priority %s (commit %s, %s)\n", version, commit, goruntime.Version())
+		return
+	}
+
 	ctrl.SetLogger(zap.New(zap.UseFlagOptions(&zapOpts)))
 	log := ctrl.Log.WithName("setup")
+	log.Info("starting kube-priority", "version", version, "commit", commit, "go", goruntime.Version())
 	if err := opts.Validate(); err != nil {
 		log.Error(err, "invalid options")
 		os.Exit(1)
