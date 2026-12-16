@@ -4,7 +4,7 @@
 
 **Annotation-driven Kubernetes Pod priority, backed by managed PriorityClasses.**
 
-[![Go](https://img.shields.io/badge/Go-1.26.5-00ADD8?logo=go&logoColor=white)](https://go.dev)
+[![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-1.34+-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io)
 [![controller-runtime](https://img.shields.io/badge/controller--runtime-v0.24-blue)](https://github.com/kubernetes-sigs/controller-runtime)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
