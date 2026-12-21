@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Cross-compile on the build host's native platform: no QEMU needed for arm64.
-FROM --platform=$BUILDPLATFORM golang:1.26.12 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.4 AS builder
 ARG TARGETOS=linux
 ARG TARGETARCH
 ARG VERSION=dev
